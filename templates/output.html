@@ -1,0 +1,144 @@
+<HEAD>
+<style type="text/css">
+    body { margin: 0;padding:0; }
+    table {table-layout: fixed; width: 97%;}
+
+    #source  {border-bottom:50px; box-shadow: 1px 1px 2px 2px gray;}
+    #reversed {border-bottom:50px; box-shadow: 1px 1px 2px 2px gray;}
+    #features {border-bottom:50px; box-shadow: 1px 1px 2px 2px gray;}
+
+    .labels {width: 110px; vertical-align: top}
+    .label {width: 110px}
+
+    .scrollable {overflow-x: scroll; width: 100pv; background-color: white}
+    .header {color: blue; font-size: 26px; font-family:lucida sans unicode,lucida grande,sans-serif}
+
+    .scale {font-family: "Courier New", Courier, monospace; font-size: 16px; vertical-align: top}
+    .seq {float: bottom;    font-family: "Courier New", Courier, monospace; word-wrap:normal; font-size: 16px}
+    .bonds  {float: bottom;    font-family: "Courier New", Courier, monospace; word-wrap:normal; font-size: 16px}
+    .cseq  {float: bottom;    font-family: "Courier New", Courier, monospace; word-wrap:normal}
+    .spacer {vertical-align: top}
+    summary {list-style: none; }
+
+    .translation {letter-spacing: 1.25em; font-family: "Courier New", Courier, monospace; word-wrap:normal; font-size: 16px; color: green}
+    .trans_div {display: none; font-family: "Courier New", Courier, monospace;font-size: 16px}
+    .shift {cursor: pointer}
+    .label {background-color: #E5E4E2}
+    .src_row {border: 1px dotted gray}
+
+    #shift0, #shift_c0, #shift_r0, #shift_rc0 {background-color: #E3E4FA}
+    #shift1, #shift_c1, #shift_r1, #shift_rc1 {background-color: #C3FDB8}
+    #shift2, #shift_c2, #shift_r2, #shift_rc2 {background-color: #FFF5EE}
+    #hint {background-color: #FFF5EE; font-family: font-family:lucida sans unicode,lucida grande,sans-serif; font-size: 12px}
+    td {border: 1px dotted gray}
+
+</style>
+</HEAD>
+<BODY>
+
+<!--; display: none}-->
+
+<script type="text/javascript">
+function show_translation(span_id)
+    {
+    var sd = document.getElementById(span_id)
+    var sd_style = getComputedStyle(sd)  // getElementByID can't return values, which was set in CSS cascade
+    if (sd_style.display === 'none'){sd.style.display = 'block';} else {sd.style.display = 'none'}
+    }
+
+</script>
+
+
+<div class="header">Output: </div>
+<hr/>
+
+<!--.label {vertical-align: top; background-color: #E5E4E2}-->
+<table>
+
+    <tbody id="features">
+        <tr>
+            <td class="labels"><div class="label">Features: </div></td>
+            <td>
+                <div class="fd_wrapper">
+                    <div class="fd" id="fd1">Molecular mass: 1290 g/mol</div>
+                    <div class="fd" id="fd2">Mass of one molecule: 1 fg</div>
+                    <div class="fd" id="fd3">Approximated Tm ("Nearest Neighbor" method): </div>
+
+                </div>
+            </td>
+        </tr>
+    </tbody>
+
+    <tbody><tr><td class="separator" colspan="2">&nbsp;</td></tr></tbody>
+
+    <tbody id="source">
+        <tr class="src_row">
+            <td class="labels"><div class="label">Source:</div></td>
+            <td class="seq_field">
+                <div class="scrollable">
+                    <div class="scale">1........10........20........30........40........50........60........70........80........90........100.......110.......120.......130.......140.......150.......160</div>
+
+                    <div class="seq" id="source_seq"><span class="shift" id="shift0" onclick="show_translation('trans0')">A</span><span class="shift" id="shift1" onclick="show_translation('trans1')">T</span><span class="shift" id="shift2" onclick="show_translation('trans2')">G</span>CCGATTTCCGGATCATGCCGATTTCCGGATCATGCCGATTTCCGGATCATGATGCCGATTTCCGGATCATGCCGATTTCCGGATCATGCCGATTTCCGGATCATGATGCCGATTTCCGGATCATGCCGATTTCCGGATCATGCCGATTTCCGGATCATG</div>
+
+                    <div class="trans_div" id="trans0"><span class="translation">MKQSAGDGY</span></div>
+
+                    <div class="trans_div" id="trans1">&nbsp<span  class="translation">KQSAGDGY</span></div>
+
+                    <div class="trans_div" id="trans2">&nbsp&nbsp<span  class="translation">QSAGDGY</span></div>
+
+                    <div class="bonds">|||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||</div>
+
+                    <div class="seq"><span class="shift" id="shift_c0" onclick="show_translation('trans_c0')">A</span><span class="shift" id="shift_c1" onclick="show_translation('trans_c1')">T</span><span class="shift" id="shift_c2" onclick="show_translation('trans_c2')">G</span>CCGATTTCCGGATCATGCCGATTTCCGGATCATGCCGATTTCCGGATCATGATGCCGATTTCCGGATCATGCCGATTTCCGGATCATGCCGATTTCCGGATCATGATGCCGATTTCCGGATCATGCCGATTTCCGGATCATGCCGATTTCCGGATCATG</div>
+
+                    <div class="trans_div" id="trans_c0"><span  class="translation" >MKQSAGDGY</span></div>
+
+                    <div class="trans_div" id="trans_c1">&nbsp<span  class="translation" >KQSAGDGY</span></div>
+
+                    <div class="trans_div" id="trans_c2">&nbsp&nbsp<span  class="translation" >QSAGDGY</span></div>
+
+                </div>
+            </td>
+        </tr>
+    </tbody>
+
+    <tbody><tr><td class="separator" colspan="2">&nbsp;</td></tr></tbody>
+
+    <tbody id="reversed">
+        <tr>
+            <td class="labels"><div class="label">Reversed:</div></td>
+            <td class="seq_field">
+                <div class="scrollable">
+                    <div class="scale">1........10........20........30........40........50........60........70........80........90........100.......110.......120.......130.......140.......150.......160</div>
+
+                    <div class="seq"><span class="shift" id="shift_r0" onclick="show_translation('trans_r0')">A</span><span class="shift" id="shift_r1" onclick="show_translation('trans_r1')">T</span><span class="shift" id="shift_r2" onclick="show_translation('trans_r2')">G</span>CCGATTTCCGGATCATGCCGATTTCCGGATCATGCCGATTTCCGGATCATGATGCCGATTTCCGGATCATGCCGATTTCCGGATCATGCCGATTTCCGGATCATGATGCCGATTTCCGGATCATGCCGATTTCCGGATCATGCCGATTTCCGGATCATG</div>
+
+                    <div class="trans_div" id="trans_r0"><span class="translation">MKQSAGDGY</span></div>
+
+                    <div class="trans_div" id="trans_r1">&nbsp<span class="translation">KQSAGDGY</span></div>
+
+                    <div class="trans_div" id="trans_r2">&nbsp&nbsp<span class="translation">QSAGDGY</span></div>
+
+                    <div class="bonds">|||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||</div>
+
+                    <div class="seq"><span class="shift" id="shift_rc0" onclick="show_translation('trans_rc0')">A</span><span class="shift" id="shift_rc1" onclick="show_translation('trans_rc1')">T</span><span class="shift" id="shift_rc2" onclick="show_translation('trans_rc2')">G</span>CCGATTTCCGGATCATGCCGATTTCCGGATCATGCCGATTTCCGGATCATGATGCCGATTTCCGGATCATGCCGATTTCCGGATCATGCCGATTTCCGGATCATGATGCCGATTTCCGGATCATGCCGATTTCCGGATCATGCCGATTTCCGGATCATG</div>
+
+                    <div class="trans_div" id="trans_rc0"><span class="translation">MKQSAGDGY</span></div>
+
+                    <div class="trans_div" id="trans_rc1">&nbsp<span class="translation">KQSAGDGY</span></div>
+
+                    <div class="trans_div" id="trans_rc2">&nbsp&nbsp<span class="translation">QSAGDGY</span></div>
+
+                </div>
+            </td>
+        </tr>
+    </tbody>
+
+    <tbody id="hints"><tr><td colspan="2"><div id="hint">hint: klick any of the first 3 letters in each sequence to view the correspondent translation</div></td></tr></tbody>
+
+
+
+</table>
+
+
+
+

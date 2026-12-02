@@ -1,0 +1,261 @@
+ <style type="text/css">
+   /*TABLE {border: 1px solid red;
+          }*/
+   TD, TH {
+    /*border: 1px solid green;*/
+    font-family: lucida sans unicode,lucida grande,sans-serif;
+   }
+   .f_up {
+    width: 0.1px;
+    height: 0.1px;
+    opacity: 0;
+    overflow: hidden;
+    /*position: absolute;
+    z-index: -1;*/
+}
+
+ </style>
+<form action="pnsi" method="POST"  id="FORM1" target="_blank">
+    <table> <!--style="border: 1px dotted red">-->
+        <thead>
+            <tr>
+                <td align="left" colspan="3">
+                    <input type="file" name="file_upload" id="fileup" class="f_up"/>
+                    <input type="button" name="fubutton" id="fubutton" class="fubutton" value="Upload sequences"
+                    style="font-size:14px;box-shadow: 1px 1px 0px 0px silver; background:#7EA3D5;color: white"
+                    />
+                </td>
+
+                <td align="right" style="width:40px" colspan="1" >
+                    <input type="submit"
+                       style="font-size:14px;box-shadow: 1px 1px 0px 0px silver;
+                              background:pink;color: #2565AE"
+                       name="form_button"
+                       value=" Stop service X "/>
+                </td>
+            </tr>
+        </thead>
+        <tbody>
+        <tr style="background: #2565AE;box-shadow: 1px 1px 2px 2px silver;
+                       color: white;
+                       font-family: lucida sans unicode,lucida grande,sans-serif;
+                       font-size: 26px;">
+             <td colspan="4" >
+               <b> Sequences for analysis:</b>
+             </td>
+        </tr>
+
+        <tr>
+            <td colspan="4">
+                <textarea cols="80" name="seqbox" id="seqbox" rows="10" style="font-family:Courier;
+                font-size:18px;box-shadow: 1px 1px 2px 2px silver; border-color: #2565AE"> </textarea>
+            </td>
+        </tr>
+        <tr>
+            <td colspan="3" style="min-width:500px; padding: 5px" valign="top" >
+                <details>
+                    <summary style="font-family: lucida sans unicode,lucida grande,sans-serif;
+                                    font-size: 18px;
+                                    cursor: pointer;color: white;
+                                    background: #2565AE; list-style: none;
+                                    box-shadow: 1px 1px 1px 1px silver">
+                        <b>&nbsp Show additional parameters &#8595</b>
+                    </summary>
+                    <TABLE  cellpadding="3px" style="border-collapse: collapse;
+                                                                  border: 1px dotted gray;
+                                                                  width:
+                                                                  table-layout: fixed;
+                                                                  border-spacing: 10px
+                                                                  ">
+                       <tbody style="font-size: 14px">
+                       <tr>
+                           <td style="padding-top: 5px; padding-bottom: 20px">
+                               <input type="checkbox" id="trs" name="trs" checked/>
+                               <label for="trs"><b>Translate sequences&nbsp</b> </label>
+                           </td>
+                           <td style="padding-top: 5px; padding-bottom: 20px">
+                               <input type="checkbox" id="match" name="match" checked/>
+                               <label for="match"><b>Align aminoacids with nt triplets&nbsp</b> </label>
+                           </td>
+                           <td style="padding-top: 5px; padding-bottom: 20px">
+                               <b> Cut name (symbol or index):&nbsp</b>
+                               <input type="text" name="namesplit" value="0" style="width: 50px;text-align: right;"/>                               
+                           </td>
+                       </tr>
+                       
+                        <tr>
+                            <td style="padding-top: 5px; padding-bottom: 20px">
+                                <input type="checkbox" id="tm" name="tm" value="checked" checked/>
+                                <label for="tm"><b>Calculate Tm&nbsp</b> </label>
+                            </td>    
+                            <td style="padding-top: 5px; padding-bottom: 20px">
+                                <input type="checkbox" id="if_red" name="if_red" value="checked"/>
+                                <label for="if_red"><b>MW calculated for restriction product&nbsp</b> </label>
+                            </td>    
+                            <td style="padding-top: 5px; padding-bottom: 20px" align='right'>
+                                <b> Precision</b>
+                                <input type="number" name="precision" value="3" min=1 step=1 style="width: 50px;text-align: right;"/>
+                            </td>
+                        </tr>
+
+                        <tr>
+                            <td style="padding-top: 5px; padding-bottom: 10px">
+                                <label><b>Mg++: </b></label>
+                                <input id="Mg" type="number" style="width: 50px" value="3" name="Mg">
+                                <label for="Mg" style="font-size: 14px">mM</label>
+                            </td>
+                            <td style="padding-top: 5px; padding-bottom: 10px">
+                                <label><b>dNTPs: </b></label>
+                                <input id="dNTPs" type="number" style="width: 50px" value="0.4"
+                                       name="dNTPs">
+                                <label for="dNTPs" style="font-size: 14px">mM</label>
+                            </td>
+                            <td style="padding-top: 5px; padding-bottom: 10px">
+                                <label><b>[D/R]NA conc.: </b></label>
+                                <input id="pn_conc" type="number" style="width: 50px" value="25" name="pn_conc">
+                                <label for="pn_conc" style="font-size: 14px">nM</label>
+                            </td>
+                        </tr>    
+                        <tr >
+                            <td style="padding-top: 5px; padding-bottom: 20px">
+                                <label><i>Na+: </i></label>
+                                <input id="Na" type="number" style="width: 50px" value="50" name="Na">
+                                <label for="Na" style="font-size: 14px">mM</label>
+                            </td>
+                            <td style="padding-top: 5px; padding-bottom: 20px">
+                                <label><i>K+: </i></label>
+                                <input id="K" type="number" style="width: 50px" value="0" name="K">
+                                <label for="K" style="font-size: 14px">mM</label>
+                            </td>
+                            <td style="padding-top: 5px; padding-bottom: 20px">
+                                <label><i>Tris: </i></label>
+                                <input id="Tris" type="number" style="width: 50px" value="0" name="Tris">
+                                <label for="Tris" style="font-size: 14px">mM</label>
+                            </td>
+                        </tr>
+                                                                       
+                        <tr style="background: #7EA3D5;">
+                           <td colspan="4" style="font-size: 18px;color: white">
+                              <b>Conversions:</b>
+                           </td>
+                        </tr>
+
+                        <tr style="padding: 5px">
+                            <td colspan="3" style="padding: 5px; width: 360px;">
+                                 Mol number to calc mass:&nbsp
+                                <input type="number" name="molnum" value="0" style="width: 90px;text-align: right;"/>
+                                <select id="sa_units" name="sa_units" >
+                                    <option value="molecules"> molecules </option>                                    
+                                    <option value="mol" selected> mol </option>
+                                    <option value="mmol"> mmol (XE-3)</option>
+                                    <option value="umol"> umol (XE-6)</option>
+                                    <option value="nmol"> nmol (XE-9)</option>
+                                    <option value="pmol"> pmol (XE-12)</option>
+                                    <option value="fmol"> fmol (XE-15)</option>
+                                </select>                              
+                        </tr>
+                       
+                        <tr>
+                           <td colspan="3" style="padding: 5px">
+                               Mass to calc mol number&nbsp
+                               <input type="number" size="7" name="mass" value="0" style="width: 90px;text-align: right;"/>
+                               <select id="m_units" name="m_units" >
+                                   <option value="kg"> kg (XE+3)</option>
+                                   <option value="g" selected> g </option>
+                                   <option value="mg"> mg (XE-3)</option>
+                                   <option value="ug"> ug (XE-6)</option>
+                                   <option value="ng"> ng (XE-9)</option>
+                                   <option value="pg"> pg (XE-12)</option>
+                                   <option value="fg"> fg (XE-15)</option>
+                               </select>
+                              &nbsp &nbsp show moles as:
+                              <select id="to_units" name="to_units" >
+                                   <option value="Mol" selected> Mol</option>
+                                   <option value="mMol"> mMol (XE-3) </option>
+                                   <option value="uMol"> uMol (XE-6)</option>
+                                   <option value="nMol"> nMol (XE-9)</option>
+                                   <option value="pMol"> pMol (XE-12)</option>
+                                   <option value="fMol"> fMol (XE-15)</option>
+                               </select>
+                            </td>
+          
+                       </tr>
+
+                        </tbody>
+                    </TABLE>
+                </details>
+            </td>
+            <td colspan="1" align="top" style="padding: 5px; vertical-align:top; horizontal-align:left">
+                <input type="submit"
+                       style="font-size:14px;box-shadow: 1px 1px 0px 0px silver;
+                              background:#7EA3D5;color: white"
+                       name="form_button"
+                       value="        Feed       "/>
+                <input type="checkbox" checked value="newtab" id="newtab" name="newtab"/>
+                <label for="newtab">New tab</label>
+            </td>
+        </tr>
+        <tr>
+            <td colspan="3" style="padding: 5px">
+                <details>
+                    <summary style="font-family: lucida sans unicode,lucida grande,sans-serif;font-size: 18px;
+                                    cursor: pointer;color: white; background: #2565AE; list-style: none;
+                                    box-shadow: 1px 1px 1px 1px silver">
+                        <b>&nbspFormat examples &#8595</b>
+                    </summary>
+                    <textarea disabled rows="8" cols="50" readonly style="font-family:Courier-new;resize: none;
+            font-size: 16;border: 1px dotted gray;border-radius: 10px 10px;">
+  NAME1:&nbspATGCCGTA,&nbspDT&nbsp/&nbsp CT;
+  NAME2:&nbspATGCCGTA,&nbsp DT;
+  NAME3:&nbsp ATGCCGTA;
+  ATGCCGTA,&nbsp DT&nbsp /&nbsp CT;
+  ATGCCGTA,&nbsp DT;
+    ...
+  ATGCCGTA;
+            </textarea>
+                    <p style="font-size: 14; font-family:monotype; color: gray; "><b>*Individual sequences may be
+                        separated by semicolons or by the line brakes.<br>DT - type of direct sequence, CT - type of
+                        duplexed complementary sequence</b></p>
+                </details>
+
+            </td>
+         </tr>
+
+        </tbody>
+    </table>
+</form>
+
+ <!--
+ .addEventListener('change', function (){})
+    if document.querySelector('#newtab').checked {document.querySelector('#FORM1').target = '_blank'}
+    else {document.querySelector('#FORM1').target = '_self'}
+    document.querySelector('#seqbox').textContent = 'Izdevatelstvo!'
+
+-->
+<script>
+    let newt = document.querySelector('#newtab')
+    newt.addEventListener('change', function (){
+        newt = document.querySelector('#newtab')
+        if (newt.checked) {let fmr = document.querySelector('#FORM1'); fmr.target = '_blank'}
+        else {let fmr = document.querySelector('#FORM1');fmr.target = '_self'}
+        let sb = document.querySelector('#seqbox')
+    })
+
+    let fubut = document.querySelector('#fubutton')
+    fubut.addEventListener('click', function(){document.querySelector('#fileup').click()})
+    let fiup = document.querySelector('#fileup')
+    fiup.onchange = function(){
+        let file = document.querySelector('#fileup').files[0]
+        let reader = new FileReader()
+        reader.addEventListener('load', function(e) {let text = e.target.result;
+                                                     document.querySelector('#seqbox').textContent = text;
+                                                     })
+        reader.readAsText(file);
+        this.value = null;
+    }
+</script>
+
+
+<!-- <input type="checkbox" value="checked" checked="checked" id="moles" name="moles"/>
+<label for="Moles">Moles</label>
+ -->

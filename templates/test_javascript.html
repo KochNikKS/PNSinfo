@@ -1,0 +1,45 @@
+<HTML>
+    <table>
+        <tr>
+                <td align="left" colspan="1">
+                    <input type="file" id="file_upload" value = "Upseq"/>
+                    <input type="button" id="fubutton" value="Upload sequences" style="font-size:14px;box-shadow: 1px 1px 0px 0px silver; background:#7EA3D5;color: white"/>
+                </td>
+
+                <td align="right" style="width:40px" colspan="4">
+                    <input type="submit" style="font-size:14px;box-shadow: 1px 1px 0px 0px silver; background:pink;color: #2565AE" name="form_button" value=" Stop service X"/>
+                </td>
+        </tr>
+        <tr><td>
+            <div id="smae">SMAE</div>
+        </td><tr>
+    </table>
+    <!--
+document.querySelector('#fubutton').addEventListener('click', function()
+document.querySelector('#file_upload').addEventListener('onchange', function()
+        {
+        let file = document.querySelector('#file_upload').files[0]
+        let reader = new FileReader()
+        reader.addEventListener('load', function(e) {let text = e.target.result;
+                                                     document.querySelector('#smae').textContent = text;
+                                                     })
+        reader.readAsText(file);
+        })
+-->
+
+
+<script>
+    let fubut = document.querySelector('#fubutton')
+    fubut.onclick = function(){document.querySelector('#file_upload').click()}
+    let fiup = document.querySelector('#file_upload')
+    fiup.onchange = function(){
+        let file = document.querySelector('#file_upload').files[0]
+        let reader = new FileReader()
+        reader.addEventListener('load', function(e) {let text = e.target.result;
+                                                     document.querySelector('#smae').textContent = text;
+                                                     })
+        reader.readAsText(file);
+        }
+
+</script>
+</HTML>
